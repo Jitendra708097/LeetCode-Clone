@@ -2,6 +2,9 @@ import { useState, useMemo, useEffect } from 'react';
 import { PlusIcon, EditIcon, TrashIcon } from './icons';
 import { Modal } from '../component/modal';
 import axiosClient from '../../utils/axiosClient';
+import { useDispatch } from 'react-redux';
+import { logoutUser } from '../../authSlicer';
+import { useNavigate } from 'react-router';
 
 
 const DifficultyBadge = ({ difficulty }) => {
@@ -22,6 +25,9 @@ export const ProblemListPage = ({ problems, onEdit, onDelete, onAdd, onLogout })
   const [problemToDelete, setProblemToDelete] = useState(null);
   const [isVisible, setIsVisible] = useState(false);
 
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   useEffect(() => {
     setIsVisible(true);
   }, []);
@@ -39,6 +45,13 @@ export const ProblemListPage = ({ problems, onEdit, onDelete, onAdd, onLogout })
     setProblemToDelete(problem);
   };
 
+  // it handles admin logout 
+  const handleLogOut = () => {
+    dispatch(logoutUser());
+    navigate('/admin/login');
+
+  }
+
   const handleConfirmDelete = () => {
     if (problemToDelete) {
       onDelete(problemToDelete.id);
@@ -52,7 +65,7 @@ export const ProblemListPage = ({ problems, onEdit, onDelete, onAdd, onLogout })
         <header className="flex flex-col sm:flex-row justify-between items-center mb-8">
           <h1 className="text-4xl font-bold text-indigo-400 mb-4 sm:mb-0">DSA Problems</h1>
           <div className="flex items-center space-x-4">
-             <button onClick={onLogout} className="cursor-pointer px-4 py-2 rounded-md bg-gray-700 hover:bg-gray-600 transition-colors text-sm">Logout</button>
+             <button onClick={handleLogOut} className="cursor-pointer px-4 py-2 rounded-md bg-gray-700 hover:bg-gray-600 transition-colors text-sm">Logout</button>
              <button onClick={onAdd} className="cursor-pointer flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 rounded-md transition-transform transform hover:scale-105">
               <PlusIcon />
               <span>New Problem</span>

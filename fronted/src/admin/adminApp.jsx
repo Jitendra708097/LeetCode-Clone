@@ -2,7 +2,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { ProblemListPage } from './component/problemListPage';
 import { ProblemFormPage } from './component/problemFormPage';
-import { MOCK_PROBLEMS } from './constant';
 import axiosClient from '../utils/axiosClient';
 
 
